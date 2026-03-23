@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;700;900&family=Share+Tech+Mono&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #000;
+  font-family: 'Share Tech Mono', monospace;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+#ui {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+canvas {
+  display: block;
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+#hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px 20px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hud-block { display: flex; flex-direction: column; gap: 2px; }
+
+.hud-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: rgba(100,220,255,0.4);
+  text-transform: uppercase;
+}
+
+.hud-val {
+  font-family: 'Exo 2', sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+  color: #fff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(100,220,255,0.6);
+  line-height: 1;
+}
+
+#shieldBar {
+  position: absolute;
+  bottom: 18px;
+  left: 20px; right: 20px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.bar-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: rgba(100,220,255,0.4);
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.bar-track {
+  height: 4px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#shieldFill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #00b4d8, #90e0ef);
+  border-radius: 2px;
+  transition: width 0.2s, background 0.4s;
+  box-shadow: 0 0 8px #00b4d8;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  gap: 0;
+}
+
+#overlay.hidden { display: none; }
+
+.ov-eyebrow {
+  font-size: 11px;
+  letter-spacing: 6px;
+  color: rgba(100,220,255,0.5);
+  margin-bottom: 14px;
+}
+
+.ov-title {
+  font-family: 'Exo 2', sans-serif;
+  font-weight: 900;
+  font-size: 56px;
+  letter-spacing: 4px;
+  line-height: 1;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 0 40px rgba(100,220,255,0.5), 0 0 80px rgba(100,220,255,0.2);
+  margin-bottom: 6px;
+}
+
+.ov-title span { color: #64dcff; }
+
+.ov-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 2px;
+  text-align: center;
+  line-height: 2.2;
+  margin-bottom: 32px;
+  margin-top: 12px;
+}
+
+.ov-sub b { color: rgba(100,220,255,0.7); font-weight: 400; }
+
+.btn-play {
+  background: transparent;
+  border: 1px solid rgba(100,220,255,0.5);
+  color: #64dcff;
+  font-family: 'Exo 2', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 5px;
+  padding: 14px 50px;
+  cursor: pointer;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  box-shadow: 0 0 20px rgba(100,220,255,0.1), inset 0 0 20px rgba(100,220,255,0.03);
+}
+
+.btn-play::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(100,220,255,0.08), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-play:hover {
+  border-color: rgba(100,220,255,0.9);
+  box-shadow: 0 0 30px rgba(100,220,255,0.25), inset 0 0 30px rgba(100,220,255,0.06);
+  color: #fff;
+}
+
+.btn-play:hover::before { opacity: 1; }
+
+.score-display {
+  font-family: 'Exo 2', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: #64dcff;
+  text-shadow: 0 0 30px rgba(100,220,255,0.6);
+  margin-bottom: 4px;
+  margin-top: 8px;
+}
+
+.score-best {
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 3px;
+  margin-bottom: 28px;
+}
+
+#zone-warning {
+  position: absolute;
+  bottom: 80px;
+  left: 0; right: 0;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: rgba(255,80,80,0.7);
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+#btnFS {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  background: transparent;
+  border: 1px solid rgba(100,220,255,0.2);
+  color: rgba(100,220,255,0.4);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#btnFS:hover {
+  border-color: rgba(100,220,255,0.6);
+  color: rgba(100,220,255,0.9);
+}

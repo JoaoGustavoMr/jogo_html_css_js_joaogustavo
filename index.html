@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOID ESCAPE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="ui">
+    <canvas id="c"></canvas>
+
+    <div id="hud">
+      <div class="hud-block">
+        <div class="hud-label">altitude</div>
+        <div class="hud-val" id="scoreEl">0</div>
+      </div>
+      <div class="hud-block" style="align-items:flex-end">
+        <div class="hud-label">recorde</div>
+        <div class="hud-val" id="bestEl" style="font-size:18px;opacity:0.4">0</div>
+      </div>
+    </div>
+
+    <div id="shieldBar">
+      <div class="bar-label">
+        <span>ESCUDO</span>
+        <span id="shieldPct">100%</span>
+      </div>
+      <div class="bar-track"><div id="shieldFill"></div></div>
+    </div>
+
+    <div id="zone-warning">⚠ ZONA DE DESTRUIÇÃO SE APROXIMANDO</div>
+    <button id="btnFS">⛶ TELA CHEIA</button>
+
+    <div id="overlay">
+      <div class="ov-eyebrow">— MISSÃO DE FUGA —</div>
+      <div class="ov-title">VOID<br><span>ESCAPE</span></div>
+      <div class="ov-sub">
+        <b>← → ↑ ↓</b> ou <b>W A S D</b> · mover foguete<br>
+        <b>MOUSE</b> · seguir cursor<br>
+        Desvie de asteroides, naves inimigas<br>e buracos negros. Suba o máximo que puder.
+      </div>
+      <button class="btn-play" id="btnPlay">DECOLAR</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
